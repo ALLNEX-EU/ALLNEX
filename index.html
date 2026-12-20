@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALLNEX | Global Services Platform</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#14213d;background:#f8faff}
+header{background:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #ddd}
+.logo{font-size:30px;font-weight:bold;color:#2457e6}
+.logo span{color:#13b8a6}
+nav a{margin:0 12px;text-decoration:none;color:#333}
+button{background:#2457e6;color:white;border:0;padding:13px 22px;border-radius:10px;cursor:pointer}
+.hero{text-align:center;padding:100px 20px;background:linear-gradient(120deg,#eaf0ff,#e7fffa)}
+h1{font-size:48px;color:#172b55}
+.hero p{font-size:19px;color:#667085;line-height:1.8}
+.search{margin:30px auto;max-width:550px;display:flex;gap:8px}
+input{flex:1;padding:15px;border:1px solid #ddd;border-radius:10px}
+section{padding:65px 7%;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin-top:35px}
+.card{background:white;padding:30px;border-radius:17px;box-shadow:0 5px 20px #ddd}
+.icon{font-size:40px}
+.card h3{color:#2457e6}
+footer{background:#14213d;color:white;text-align:center;padding:30px}
+select{padding:10px;border-radius:8px}
+@media(max-width:600px){h1{font-size:34px}nav{display:none}.search{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ALL<span>NEX</span></div>
+<nav>
+<a href="#services">الخدمات</a>
+<a href="#about">من نحن</a>
+<a href="#contact">اتصل بنا</a>
+</nav>
+<select id="language" onchange="changeLanguage()">
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="en">English</option>
+</select>
+</header>
+
+<div class="hero">
+<h1 id="title">كل الخدمات في مكان واحد</h1>
+<p id="subtitle">اكتشف المحترفين والشركات واحجز الخدمات بسهولة أينما كنت.</p>
+<div class="search">
+<input id="search" placeholder="شنو الخدمة اللي كتقلب عليها؟">
+<button id="searchBtn" onclick="document.getElementById('services').scrollIntoView()">اكتشف الخدمات</button>
+</div>
+</div>
+
+<section id="services">
+<h2 id="serviceTitle">اكتشف خدماتنا</h2>
+<div class="grid" id="cards"></div>
+</section>
+
+<section id="about">
+<h2 id="aboutTitle">ALLNEX — منصة عالمية</h2>
+<p id="aboutText">نجمع الأفراد والمحترفين والشركات في عالم رقمي واحد.</p>
+</section>
+
+<section id="contact">
+<h2 id="contactTitle">انضم إلى ALLNEX</h2>
+<p id="contactText">هل تقدم خدمات؟ اكتشف فرصاً جديدة مع منصتنا.</p>
+</section>
+
+<footer>© 2026 ALLNEX — Informer • Partager • S’informer</footer>
+
+<script>
+const data={
+ar:{
+title:"كل الخدمات في مكان واحد",
+subtitle:"اكتشف المحترفين والشركات واحجز الخدمات بسهولة أينما كنت.",
+serviceTitle:"اكتشف خدماتنا",
+aboutTitle:"ALLNEX — منصة عالمية",
+aboutText:"نجمع الأفراد والمحترفين والشركات في عالم رقمي واحد.",
+contactTitle:"انضم إلى ALLNEX",
+contactText:"هل تقدم خدمات؟ اكتشف فرصاً جديدة مع منصتنا.",
+cards:[["🏠","خدمات المنزل"],["💇","الجمال والعناية"],["🚗","السيارات"],["💻","الخدمات الرقمية"],["📚","التعليم"],["✈️","السفر والسياحة"],["🛍️","التجارة والتسوق"],["🐾","خدمات الحيوانات"],["🏢","خدمات الشركات"],["🎨","الخدمات الإبداعية"]]
+},
+fr:{
+title:"Tous les services au même endroit",
+subtitle:"Découvrez des professionnels et réservez facilement.",
+serviceTitle:"Découvrez nos services",
+aboutTitle:"ALLNEX — Plateforme mondiale",
+aboutText:"Nous connectons particuliers, professionnels et entreprises.",
+contactTitle:"Rejoignez ALLNEX",
+contactText:"Vous proposez des services ? Rejoignez notre plateforme.",
+cards:[["🏠","Maison"],["💇","Beauté et bien-être"],["🚗","Automobile"],["💻","Services numériques"],["📚","Éducation"],["✈️","Voyage et tourisme"],["🛍️","Commerce"],["🐾","Animaux"],["🏢","Services aux entreprises"],["🎨","Services créatifs"]]
+},
+es:{
+title:"Todos los servicios en un solo lugar",
+subtitle:"Descubre profesionales y reserva servicios fácilmente.",
+serviceTitle:"Descubre nuestros servicios",
+aboutTitle:"ALLNEX — Plataforma global",
+aboutText:"Conectamos personas, profesionales y empresas.",
+contactTitle:"Únete a ALLNEX",
+contactText:"¿Ofreces servicios? Únete a nuestra plataforma.",
+cards:[["🏠","Hogar"],["💇","Belleza y bienestar"],["🚗","Automoción"],["💻","Servicios digitales"],["📚","Educación"],["✈️","Viajes y turismo"],["🛍️","Comercio"],["🐾","Mascotas"],["🏢","Servicios empresariales"],["🎨","Servicios creativos"]]
+},
+en:{
+title:"All services in one place",
+subtitle:"Discover professionals and book services easily.",
+serviceTitle:"Explore our services",
+aboutTitle:"ALLNEX — Global platform",
+aboutText:"Connecting individuals, professionals and businesses.",
+contactTitle:"Join ALLNEX",
+contactText:"Offer services? Join our global platform.",
+cards:[["🏠","Home services"],["💇","Beauty and wellness"],["🚗","Automotive"],["💻","Digital services"],["📚","Education"],["✈️","Travel and tourism"],["🛍️","Shopping and commerce"],["🐾","Pet services"],["🏢","Business services"],["🎨","Creative services"]]
+}
+};
+
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+const t=data[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+["title","subtitle","serviceTitle","aboutTitle","aboutText","contactTitle","contactText"].forEach(id=>{
+document.getElementById(id).textContent=t[id];
+});
+document.getElementById("cards").innerHTML=t.cards.map(c=>
+`<div class="card"><div class="icon">${c[0]}</div><h3>${c[1]}</h3></div>`
+).join("");
+}
+changeLanguage();
+</script>
+</body>
+</html>
