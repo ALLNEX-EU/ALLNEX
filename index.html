@@ -114,7 +114,34 @@ section{padding:45px 5%}
 <p id="message" class="message" role="status"></p>
 </div>
 </section>
+<section id="businessSection">
+<h2 id="businessTitle">فضاء الشركة والمهنيين</h2>
 
+<div class="business-panel">
+<h3 id="businessCreateTitle">إنشاء نشاط تجاري</h3>
+
+<input id="businessName" placeholder="اسم النشاط التجاري" required>
+
+<textarea id="businessDescription" placeholder="وصف النشاط"></textarea>
+
+<input id="businessCountry" placeholder="البلد">
+
+<input id="businessCity" placeholder="المدينة">
+
+<input id="businessAddress" placeholder="العنوان">
+
+<button id="createBusinessButton" onclick="createBusiness()">
+إنشاء النشاط
+</button>
+
+<p id="businessMessage" class="message"></p>
+
+<hr>
+
+<h3 id="myBusinessesTitle">أنشطتي</h3>
+<div id="businessList"></div>
+</div>
+</section>
 <section id="about">
 <h2 id="aboutTitle">ALLNEX — منصة عالمية</h2>
 <p class="section-lead" id="aboutText">نجمع الأفراد والمحترفين والشركات في عالم رقمي واحد.</p>
