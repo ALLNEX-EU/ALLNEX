@@ -19,6 +19,7 @@ nav{display:flex;gap:20px;flex-wrap:wrap}
 nav a{color:var(--ink);text-decoration:none;font-weight:600}
 button,.button{border:0;border-radius:10px;padding:12px 19px;background:var(--blue);color:white;font-weight:700;cursor:pointer;text-decoration:none}
 button:hover,.button:hover{filter:brightness(.94)}
+button:disabled{opacity:.6;cursor:not-allowed}
 select,input{font:inherit;border:1px solid #d8deea;border-radius:9px;padding:12px;background:white;max-width:100%}
 .hero{text-align:center;padding:88px 20px 82px;background:linear-gradient(125deg,#eaf0ff,#e7fffa)}
 .hero h1{font-size:clamp(32px,5vw,49px);margin:0 0 16px}
@@ -35,24 +36,13 @@ section{padding:58px 7%;text-align:center}
 .auth button{width:100%;margin-top:10px}
 .auth .secondary{background:#667085}
 #authSection{display:none}
-  #businessSection{display:none}
-.business-panel{
-background:#fff;max-width:650px;margin:25px auto;
-padding:25px;border-radius:18px;
-box-shadow:0 8px 30px #172b4d12;text-align:start
-}
-.business-panel input,.business-panel textarea{
-display:block;width:100%;margin:12px 0
-}
-.business-panel textarea{
-min-height:100px;padding:12px;border:1px solid #d8deea;
-border-radius:9px;font:inherit
-}
+#businessSection{display:none}
+.business-panel{background:#fff;max-width:650px;margin:25px auto;padding:25px;border-radius:18px;box-shadow:0 8px 30px #172b4d12;text-align:start}
+.business-panel input,.business-panel textarea{display:block;width:100%;margin:12px 0}
+.business-panel textarea{min-height:100px;padding:12px;border:1px solid #d8deea;border-radius:9px;font:inherit}
 .business-panel button{width:100%;margin-top:10px}
-.business-item{
-background:#f7f9ff;padding:15px;margin:10px 0;
-border-radius:10px;text-align:start
-}
+.business-item{background:#f7f9ff;padding:15px;margin:10px 0;border-radius:10px;text-align:start;overflow-wrap:anywhere}
+.business-item p{margin:8px 0}
 .message{min-height:24px;line-height:1.6;text-align:center;overflow-wrap:anywhere}
 footer{background:#14213d;color:white;text-align:center;padding:30px}
 @media(max-width:650px){
@@ -114,27 +104,20 @@ section{padding:45px 5%}
 <p id="message" class="message" role="status"></p>
 </div>
 </section>
+
 <section id="businessSection">
 <h2 id="businessTitle">فضاء الشركة والمهنيين</h2>
-
 <div class="business-panel">
 <h3 id="businessCreateTitle">إنشاء نشاط تجاري</h3>
 
 <input id="businessName" placeholder="اسم النشاط التجاري" required>
-
 <textarea id="businessDescription" placeholder="وصف النشاط"></textarea>
-
 <input id="businessCountry" placeholder="البلد">
-
 <input id="businessCity" placeholder="المدينة">
-
 <input id="businessAddress" placeholder="العنوان">
 
-<button id="createBusinessButton" onclick="createBusiness()">
-إنشاء النشاط
-</button>
-
-<p id="businessMessage" class="message"></p>
+<button id="createBusinessButton" onclick="createBusiness()">إنشاء النشاط</button>
+<p id="businessMessage" class="message" role="status"></p>
 
 <hr>
 
@@ -142,10 +125,12 @@ section{padding:45px 5%}
 <div id="businessList"></div>
 </div>
 </section>
+
 <section id="about">
 <h2 id="aboutTitle">ALLNEX — منصة عالمية</h2>
 <p class="section-lead" id="aboutText">نجمع الأفراد والمحترفين والشركات في عالم رقمي واحد.</p>
 </section>
+
 <section id="contact">
 <h2 id="contactTitle">انضم إلى ALLNEX</h2>
 <p class="section-lead" id="contactText">هل تقدم خدمات؟ اكتشف فرصاً جديدة مع منصتنا.</p>
@@ -161,74 +146,160 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const translations = {
 ar:{
-heroTitle:"كل الخدمات في مكان واحد",heroText:"اكتشف المحترفين والشركات واحجز الخدمات بسهولة أينما كنت.",
-servicesTitle:"اكتشف خدماتنا",servicesLead:"مجموعة متنوعة من الخدمات للأفراد والشركات والمهنيين.",
-aboutTitle:"ALLNEX — منصة عالمية",aboutText:"نجمع الأفراد والمحترفين والشركات في عالم رقمي واحد.",
-contactTitle:"انضم إلى ALLNEX",contactText:"هل تقدم خدمات؟ اكتشف فرصاً جديدة مع منصتنا.",
+heroTitle:"كل الخدمات في مكان واحد",
+heroText:"اكتشف المحترفين والشركات واحجز الخدمات بسهولة أينما كنت.",
+servicesTitle:"اكتشف خدماتنا",
+servicesLead:"مجموعة متنوعة من الخدمات للأفراد والشركات والمهنيين.",
+aboutTitle:"ALLNEX — منصة عالمية",
+aboutText:"نجمع الأفراد والمحترفين والشركات في عالم رقمي واحد.",
+contactTitle:"انضم إلى ALLNEX",
+contactText:"هل تقدم خدمات؟ اكتشف فرصاً جديدة مع منصتنا.",
 services:"الخدمات",about:"من نحن",contact:"اتصل بنا",
 login:"تسجيل الدخول / إنشاء حساب",discover:"اكتشف الخدمات",
-name:"الاسم الكامل",email:"البريد الإلكتروني",password:"كلمة المرور (6 أحرف على الأقل)",
-newPassword:"كلمة المرور الجديدة",individual:"فرد",business:"شركة",professional:"مهني",
+name:"الاسم الكامل",email:"البريد الإلكتروني",
+password:"كلمة المرور (6 أحرف على الأقل)",
+newPassword:"كلمة المرور الجديدة",
+individual:"فرد",business:"شركة",professional:"مهني",
 signup:"إنشاء حساب",signin:"تسجيل الدخول",logout:"تسجيل الخروج",
 forgot:"نسيت كلمة المرور؟",savePassword:"حفظ كلمة المرور الجديدة",
 created:"تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده إذا طُلب منك ذلك.",
 logged:"تم تسجيل الدخول بنجاح.",signedout:"تم تسجيل الخروج.",
 resetSent:"تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني.",
 passwordUpdated:"تم تغيير كلمة المرور بنجاح.",
+businessTitle:"فضاء الشركة والمهنيين",
+businessCreateTitle:"إنشاء نشاط تجاري",
+myBusinessesTitle:"أنشطتي",
+createBusiness:"إنشاء النشاط",
+businessName:"اسم النشاط التجاري",
+businessDescription:"وصف النشاط",
+businessCountry:"البلد",
+businessCity:"المدينة",
+businessAddress:"العنوان",
+businessLoading:"جاري تحميل الأنشطة...",
+businessEmpty:"مازال ما عندك حتى نشاط تجاري.",
+businessCreated:"تم إنشاء النشاط بنجاح. الحالة: في انتظار الموافقة.",
+businessRequired:"دخل اسم النشاط التجاري.",
+businessLogin:"خاصك تسجل الدخول أولاً.",
+businessApproved:"الحالة: تمت الموافقة",
+businessPending:"الحالة: في انتظار الموافقة",
+businessRejected:"الحالة: مرفوض",
 categories:["خدمات المنزل","الجمال والعناية","السيارات","الخدمات الرقمية","التعليم","السفر والسياحة","التجارة والتسوق","خدمات الشركات","خدمات الحيوانات","الخدمات الإبداعية"],
 error:"خطأ: "
 },
 fr:{
-heroTitle:"Tous les services au même endroit",heroText:"Découvrez des professionnels et des entreprises et réservez facilement.",
-servicesTitle:"Découvrez nos services",servicesLead:"Des services variés pour les particuliers, les entreprises et les professionnels.",
-aboutTitle:"ALLNEX — Plateforme mondiale",aboutText:"Nous réunissons particuliers, professionnels et entreprises dans un seul espace numérique.",
-contactTitle:"Rejoignez ALLNEX",contactText:"Vous proposez des services ? Découvrez de nouvelles opportunités.",
+heroTitle:"Tous les services au même endroit",
+heroText:"Découvrez des professionnels et des entreprises et réservez facilement.",
+servicesTitle:"Découvrez nos services",
+servicesLead:"Des services variés pour les particuliers, les entreprises et les professionnels.",
+aboutTitle:"ALLNEX — Plateforme mondiale",
+aboutText:"Nous réunissons particuliers, professionnels et entreprises dans un seul espace numérique.",
+contactTitle:"Rejoignez ALLNEX",
+contactText:"Vous proposez des services ? Découvrez de nouvelles opportunités.",
 services:"Services",about:"À propos",contact:"Contact",
 login:"Connexion / Créer un compte",discover:"Découvrir les services",
-name:"Nom complet",email:"Adresse e-mail",password:"Mot de passe (6 caractères minimum)",
-newPassword:"Nouveau mot de passe",individual:"Particulier",business:"Entreprise",professional:"Professionnel",
+name:"Nom complet",email:"Adresse e-mail",
+password:"Mot de passe (6 caractères minimum)",
+newPassword:"Nouveau mot de passe",
+individual:"Particulier",business:"Entreprise",professional:"Professionnel",
 signup:"Créer un compte",signin:"Connexion",logout:"Déconnexion",
 forgot:"Mot de passe oublié ?",savePassword:"Enregistrer le nouveau mot de passe",
 created:"Compte créé. Vérifiez votre e-mail pour le confirmer si demandé.",
 logged:"Connexion réussie.",signedout:"Vous êtes déconnecté.",
 resetSent:"Lien de réinitialisation envoyé à votre adresse e-mail.",
 passwordUpdated:"Mot de passe modifié avec succès.",
+businessTitle:"Espace entreprises et professionnels",
+businessCreateTitle:"Créer une activité",
+myBusinessesTitle:"Mes activités",
+createBusiness:"Créer l'activité",
+businessName:"Nom de l'activité",
+businessDescription:"Description de l'activité",
+businessCountry:"Pays",businessCity:"Ville",businessAddress:"Adresse",
+businessLoading:"Chargement des activités...",
+businessEmpty:"Vous n'avez pas encore d'activité.",
+businessCreated:"Activité créée. Statut : en attente d'approbation.",
+businessRequired:"Saisissez le nom de l'activité.",
+businessLogin:"Veuillez vous connecter d'abord.",
+businessApproved:"Statut : approuvé",
+businessPending:"Statut : en attente d'approbation",
+businessRejected:"Statut : refusé",
 categories:["Services à domicile","Beauté et bien-être","Automobile","Services numériques","Éducation","Voyage et tourisme","Commerce et shopping","Services aux entreprises","Animaux","Services créatifs"],
 error:"Erreur : "
 },
 es:{
-heroTitle:"Todos los servicios en un solo lugar",heroText:"Descubre profesionales y empresas y reserva servicios fácilmente.",
-servicesTitle:"Descubre nuestros servicios",servicesLead:"Servicios variados para particulares, empresas y profesionales.",
-aboutTitle:"ALLNEX — Plataforma global",aboutText:"Conectamos a particulares, profesionales y empresas en un solo espacio digital.",
-contactTitle:"Únete a ALLNEX",contactText:"¿Ofreces servicios? Descubre nuevas oportunidades.",
+heroTitle:"Todos los servicios en un solo lugar",
+heroText:"Descubre profesionales y empresas y reserva servicios fácilmente.",
+servicesTitle:"Descubre nuestros servicios",
+servicesLead:"Servicios variados para particulares, empresas y profesionales.",
+aboutTitle:"ALLNEX — Plataforma global",
+aboutText:"Conectamos a particulares, profesionales y empresas en un solo espacio digital.",
+contactTitle:"Únete a ALLNEX",
+contactText:"¿Ofreces servicios? Descubre nuevas oportunidades.",
 services:"Servicios",about:"Sobre nosotros",contact:"Contacto",
 login:"Iniciar sesión / Crear cuenta",discover:"Descubrir servicios",
-name:"Nombre completo",email:"Correo electrónico",password:"Contraseña (mínimo 6 caracteres)",
-newPassword:"Nueva contraseña",individual:"Particular",business:"Empresa",professional:"Profesional",
+name:"Nombre completo",email:"Correo electrónico",
+password:"Contraseña (mínimo 6 caracteres)",
+newPassword:"Nueva contraseña",
+individual:"Particular",business:"Empresa",professional:"Profesional",
 signup:"Crear cuenta",signin:"Iniciar sesión",logout:"Cerrar sesión",
 forgot:"¿Olvidaste tu contraseña?",savePassword:"Guardar nueva contraseña",
 created:"Cuenta creada. Comprueba tu correo para confirmarla si se solicita.",
 logged:"Sesión iniciada correctamente.",signedout:"Has cerrado sesión.",
 resetSent:"Se ha enviado el enlace de recuperación a tu correo.",
 passwordUpdated:"Contraseña actualizada correctamente.",
+businessTitle:"Espacio para empresas y profesionales",
+businessCreateTitle:"Crear actividad",
+myBusinessesTitle:"Mis actividades",
+createBusiness:"Crear actividad",
+businessName:"Nombre de la actividad",
+businessDescription:"Descripción de la actividad",
+businessCountry:"País",businessCity:"Ciudad",businessAddress:"Dirección",
+businessLoading:"Cargando actividades...",
+businessEmpty:"Todavía no tienes ninguna actividad.",
+businessCreated:"Actividad creada. Estado: pendiente de aprobación.",
+businessRequired:"Introduce el nombre de la actividad.",
+businessLogin:"Primero debes iniciar sesión.",
+businessApproved:"Estado: aprobado",
+businessPending:"Estado: pendiente de aprobación",
+businessRejected:"Estado: rechazado",
 categories:["Servicios para el hogar","Belleza y bienestar","Automoción","Servicios digitales","Educación","Viajes y turismo","Comercio y compras","Servicios empresariales","Mascotas","Servicios creativos"],
 error:"Error: "
 },
 en:{
-heroTitle:"All services in one place",heroText:"Discover professionals and businesses and book services with ease.",
-servicesTitle:"Explore our services",servicesLead:"A wide range of services for individuals, businesses and professionals.",
-aboutTitle:"ALLNEX — Global platform",aboutText:"Bringing individuals, professionals and businesses together in one digital place.",
-contactTitle:"Join ALLNEX",contactText:"Do you offer services? Discover new opportunities with our platform.",
+heroTitle:"All services in one place",
+heroText:"Discover professionals and businesses and book services with ease.",
+servicesTitle:"Explore our services",
+servicesLead:"A wide range of services for individuals, businesses and professionals.",
+aboutTitle:"ALLNEX — Global platform",
+aboutText:"Bringing individuals, professionals and businesses together in one digital place.",
+contactTitle:"Join ALLNEX",
+contactText:"Do you offer services? Discover new opportunities with our platform.",
 services:"Services",about:"About us",contact:"Contact",
-login:"Sign in / Create account",discover:"Explore services",
-name:"Full name",email:"Email address",password:"Password (at least 6 characters)",
-newPassword:"New password",individual:"Individual",business:"Business",professional:"Professional",
+login:"Sign in / Create account",discover:"Explore our services",
+name:"Full name",email:"Email address",
+password:"Password (at least 6 characters)",
+newPassword:"New password",
+individual:"Individual",business:"Business",professional:"Professional",
 signup:"Create account",signin:"Sign in",logout:"Sign out",
 forgot:"Forgot password?",savePassword:"Save new password",
 created:"Account created. Check your email to confirm it if requested.",
 logged:"Successfully signed in.",signedout:"You have signed out.",
 resetSent:"Password reset link sent to your email.",
 passwordUpdated:"Password updated successfully.",
+businessTitle:"Business and professional area",
+businessCreateTitle:"Create a business",
+myBusinessesTitle:"My businesses",
+createBusiness:"Create business",
+businessName:"Business name",
+businessDescription:"Business description",
+businessCountry:"Country",businessCity:"City",businessAddress:"Address",
+businessLoading:"Loading businesses...",
+businessEmpty:"You don't have any businesses yet.",
+businessCreated:"Business created. Status: awaiting approval.",
+businessRequired:"Enter a business name.",
+businessLogin:"Please sign in first.",
+businessApproved:"Status: approved",
+businessPending:"Status: awaiting approval",
+businessRejected:"Status: rejected",
 categories:["Home services","Beauty and wellness","Automotive","Digital services","Education","Travel and tourism","Shopping and commerce","Business services","Pet services","Creative services"],
 error:"Error: "
 }
@@ -243,6 +314,7 @@ return translations[document.getElementById("language").value]||translations.ar;
 function changeLanguage(){
 const lang=document.getElementById("language").value;
 const t=translations[lang];
+
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 
@@ -257,17 +329,33 @@ fullName:"name",email:"email",password:"password",
 newPassword:"newPassword",
 signupButton:"signup",signinButton:"signin",
 logoutButton:"logout",forgotButton:"forgot",
-updatePasswordButton:"savePassword"
+updatePasswordButton:"savePassword",
+businessTitle:"businessTitle",
+businessCreateTitle:"businessCreateTitle",
+myBusinessesTitle:"myBusinessesTitle",
+createBusinessButton:"createBusiness"
 };
 
 for(const [id,key] of Object.entries(pairs)){
 const el=document.getElementById(id);
-if(!el)continue;
-if(["fullName","email","password","newPassword"].includes(id)){
-el.placeholder=t[key];
-}else{
-el.textContent=t[key];
+if(el)el.textContent=t[key];
 }
+
+const placeholders={
+fullName:"name",
+email:"email",
+password:"password",
+newPassword:"newPassword",
+businessName:"businessName",
+businessDescription:"businessDescription",
+businessCountry:"businessCountry",
+businessCity:"businessCity",
+businessAddress:"businessAddress"
+};
+
+for(const [id,key] of Object.entries(placeholders)){
+const el=document.getElementById(id);
+if(el)el.placeholder=t[key];
 }
 
 const opts=document.getElementById("accountType").options;
@@ -288,6 +376,12 @@ document.getElementById("authSection").scrollIntoView({behavior:"smooth"});
 function showMessage(text,isError=false){
 const el=document.getElementById("message");
 el.textContent=text;
+el.style.color=isError?"#c62828":"#16804a";
+}
+
+function showBusinessMessage(message,isError=false){
+const el=document.getElementById("businessMessage");
+el.textContent=message;
 el.style.color=isError?"#c62828":"#16804a";
 }
 
@@ -335,9 +429,13 @@ email,password,
 options:{data:{full_name:name,account_type:accountType,language:lang}}
 });
 
-if(error){showMessage(t.error+error.message,true);return;}
+if(error){
+showMessage(t.error+error.message,true);
+return;
+}
+
 showMessage(t.created);
-if(data.session)updateSession();
+if(data.session)await updateSession();
 }
 
 async function signIn(){
@@ -351,14 +449,20 @@ return;
 }
 
 const {error}=await db.auth.signInWithPassword({email,password});
-if(error){showMessage(t.error+error.message,true);return;}
+
+if(error){
+showMessage(t.error+error.message,true);
+return;
+}
+
 showMessage(t.logged);
-updateSession();
+await updateSession();
 }
 
 async function resetPassword(){
 const email=document.getElementById("email").value.trim();
 const lang=document.getElementById("language").value;
+
 if(!email){
 showMessage(lang==="ar"?"دخل البريد الإلكتروني أولاً.":"Enter your email first.",true);
 return;
@@ -368,19 +472,28 @@ const {error}=await db.auth.resetPasswordForEmail(email,{
 redirectTo:"https://allnex-eu.github.io/ALLNEX/"
 });
 
-if(error){showMessage(currentText().error+error.message,true);return;}
+if(error){
+showMessage(currentText().error+error.message,true);
+return;
+}
+
 showMessage(currentText().resetSent);
 }
 
 async function updatePassword(){
 const password=document.getElementById("newPassword").value;
+
 if(password.length<6){
 showMessage(document.getElementById("language").value==="ar"?"كلمة المرور خاصها تكون 6 أحرف على الأقل.":"Password must be at least 6 characters.",true);
 return;
 }
 
 const {error}=await db.auth.updateUser({password});
-if(error){showMessage(currentText().error+error.message,true);return;}
+
+if(error){
+showMessage(currentText().error+error.message,true);
+return;
+}
 
 showMessage(currentText().passwordUpdated);
 document.getElementById("newPassword").value="";
@@ -389,52 +502,164 @@ normalAuthMode();
 
 async function signOut(){
 const {error}=await db.auth.signOut();
-if(error){showMessage(currentText().error+error.message,true);return;}
+
+if(error){
+showMessage(currentText().error+error.message,true);
+return;
+}
+
 showMessage(currentText().signedout);
-updateSession();
+document.getElementById("businessSection").style.display="none";
+await updateSession();
+}
+
+async function createBusiness(){
+const t=currentText();
+const {data:{user},error:authError}=await db.auth.getUser();
+
+if(authError||!user){
+showBusinessMessage(t.businessLogin,true);
+return;
+}
+
+const name=document.getElementById("businessName").value.trim();
+const description=document.getElementById("businessDescription").value.trim();
+const country=document.getElementById("businessCountry").value.trim();
+const city=document.getElementById("businessCity").value.trim();
+const address=document.getElementById("businessAddress").value.trim();
+
+if(!name){
+showBusinessMessage(t.businessRequired,true);
+return;
+}
+
+const button=document.getElementById("createBusinessButton");
+button.disabled=true;
+
+const {error}=await db.from("businesses").insert({
+owner_id:user.id,
+name:name,
+description:description,
+country:country,
+city:city,
+address:address
+});
+
+button.disabled=false;
+
+if(error){
+showBusinessMessage(t.error+error.message,true);
+return;
+}
+
+showBusinessMessage(t.businessCreated);
+
+document.getElementById("businessName").value="";
+document.getElementById("businessDescription").value="";
+document.getElementById("businessCountry").value="";
+document.getElementById("businessCity").value="";
+document.getElementById("businessAddress").value="";
+
+await loadMyBusinesses(user.id);
+}
+
+async function loadMyBusinesses(userId){
+const t=currentText();
+const list=document.getElementById("businessList");
+
+list.textContent=t.businessLoading;
+
+const {data,error}=await db
+.from("businesses")
+.select("id,name,city,status")
+.eq("owner_id",userId)
+.order("created_at",{ascending:false});
+
+if(error){
+list.textContent=t.error+error.message;
+return;
+}
+
+list.replaceChildren();
+
+if(!data||data.length===0){
+list.textContent=t.businessEmpty;
+return;
+}
+
+data.forEach(business=>{
+const item=document.createElement("div");
+item.className="business-item";
+
+const name=document.createElement("strong");
+name.textContent=business.name;
+
+const city=document.createElement("p");
+city.textContent=business.city||"";
+
+const status=document.createElement("p");
+
+if(business.status==="approved"){
+status.textContent=t.businessApproved;
+}else if(business.status==="pending"){
+status.textContent=t.businessPending;
+}else if(business.status==="rejected"){
+status.textContent=t.businessRejected;
+}else{
+status.textContent="Status: "+business.status;
+}
+
+item.append(name,city,status);
+list.appendChild(item);
+});
 }
 
 async function updateSession(){
-  const {data} = await db.auth.getSession();
-  const session = data.session;
-  const logged = !!session;
+const {data,error:sessionError}=await db.auth.getSession();
 
-  document.getElementById("loginButton").style.display =
-    logged ? "none" : "inline-block";
+if(sessionError){
+console.error(sessionError);
+return;
+}
 
-  document.getElementById("logoutButton").style.display =
-    logged ? "block" : "none";
+const session=data.session;
+const logged=!!session;
 
-  const section = document.getElementById("businessSection");
-  section.style.display = "none";
+document.getElementById("loginButton").style.display=
+logged?"none":"inline-block";
 
-  if (!session) return;
+document.getElementById("logoutButton").style.display=
+logged?"block":"none";
 
-  const {data: profile, error} = await db
-    .from("profiles")
-    .select("account_type")
-    .eq("id", session.user.id)
-    .maybeSingle();
+const section=document.getElementById("businessSection");
+section.style.display="none";
 
-  if (error) {
-    console.error(error);
-    return;
-  }
+if(!session)return;
 
-  if (
-    profile &&
-    ["business", "professional"].includes(profile.account_type)
-  ) {
-    section.style.display = "block";
-    loadMyBusinesses(session.user.id);
-  }
+document.getElementById("authSection").style.display="block";
+
+const {data:profile,error}=await db
+.from("profiles")
+.select("account_type")
+.eq("id",session.user.id)
+.maybeSingle();
+
+if(error){
+console.error(error);
+return;
+}
+
+if(profile&&["business","professional"].includes(profile.account_type)){
+section.style.display="block";
+await loadMyBusinesses(session.user.id);
+}
 }
 
 db.auth.onAuthStateChange((event,session)=>{
 if(event==="PASSWORD_RECOVERY"){
 showRecoveryMode();
 }
-updateSession();
+setTimeout(()=>updateSession(),0);
 });
 
 changeLanguage();
