@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,78 +9,104 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--blue:#2457e6;--teal:#13b8a6;--ink:#172b4d;--muted:#667085;--bg:#f7f9ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header{background:#fff;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 2px 14px #172b4d12;position:sticky;top:0;z-index:5}
-.logo{font-size:29px;font-weight:800;color:var(--blue);letter-spacing:.5px}.logo span{color:var(--teal)}
-nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.logo{font-size:29px;font-weight:800;color:var(--blue);letter-spacing:.5px}
+.logo span{color:var(--teal)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
 button,.button{border:0;border-radius:10px;padding:12px 19px;background:var(--blue);color:white;font-weight:700;cursor:pointer;text-decoration:none}
-button:hover,.button:hover{filter:brightness(.94)}select,input{font:inherit;border:1px solid #d8deea;border-radius:9px;padding:12px;background:white;max-width:100%}
+button:hover,.button:hover{filter:brightness(.94)}
+select,input{font:inherit;border:1px solid #d8deea;border-radius:9px;padding:12px;background:white;max-width:100%}
 .hero{text-align:center;padding:88px 20px 82px;background:linear-gradient(125deg,#eaf0ff,#e7fffa)}
-.hero h1{font-size:clamp(32px,5vw,49px);margin:0 0 16px}.hero p{font-size:19px;line-height:1.8;color:var(--muted);max-width:760px;margin:0 auto 25px}
-section{padding:58px 7%;text-align:center}.section-lead{color:var(--muted);line-height:1.8}
+.hero h1{font-size:clamp(32px,5vw,49px);margin:0 0 16px}
+.hero p{font-size:19px;line-height:1.8;color:var(--muted);max-width:760px;margin:0 auto 25px}
+section{padding:58px 7%;text-align:center}
+.section-lead{color:var(--muted);line-height:1.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:30px}
-.card{background:#fff;padding:27px 18px;border-radius:17px;box-shadow:0 6px 24px #172b4d0d}.icon{font-size:38px}.card h3{margin:12px 0 0;color:var(--blue)}
+.card{background:#fff;padding:27px 18px;border-radius:17px;box-shadow:0 6px 24px #172b4d0d}
+.icon{font-size:38px}
+.card h3{margin:12px 0 0;color:var(--blue)}
 .auth{background:#fff;max-width:480px;margin:26px auto 0;padding:27px;border-radius:18px;box-shadow:0 8px 30px #172b4d12;text-align:start}
-.auth h2{text-align:center}.auth input,.auth select{display:block;width:100%;margin:10px 0}.auth button{width:100%;margin-top:10px}.auth .secondary{background:#667085}
-#authSection{display:none}.message{min-height:24px;line-height:1.6;text-align:center;overflow-wrap:anywhere}
+.auth h2{text-align:center}
+.auth input,.auth select{display:block;width:100%;margin:10px 0}
+.auth button{width:100%;margin-top:10px}
+.auth .secondary{background:#667085}
+#authSection{display:none}
+.message{min-height:24px;line-height:1.6;text-align:center;overflow-wrap:anywhere}
 footer{background:#14213d;color:white;text-align:center;padding:30px}
-@media(max-width:650px){header{justify-content:center}nav{justify-content:center;gap:13px}.hero{padding:65px 18px}section{padding:45px 5%}}
+@media(max-width:650px){
+header{justify-content:center}
+nav{justify-content:center;gap:13px}
+.hero{padding:65px 18px}
+section{padding:45px 5%}
+}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">ALL<span>NEX</span></div>
-  <nav>
-    <a href="#services" id="navServices">الخدمات</a>
-    <a href="#about" id="navAbout">من نحن</a>
-    <a href="#contact" id="navContact">اتصل بنا</a>
-  </nav>
-  <select id="language" aria-label="Language" onchange="changeLanguage()">
-    <option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="en">English</option>
-  </select>
-  <button id="loginButton" onclick="showAuth()">تسجيل الدخول / إنشاء حساب</button>
+<div class="logo">ALL<span>NEX</span></div>
+<nav>
+<a href="#services" id="navServices">الخدمات</a>
+<a href="#about" id="navAbout">من نحن</a>
+<a href="#contact" id="navContact">اتصل بنا</a>
+</nav>
+<select id="language" aria-label="Language" onchange="changeLanguage()">
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="en">English</option>
+</select>
+<button id="loginButton" onclick="showAuth()">تسجيل الدخول / إنشاء حساب</button>
 </header>
 
 <main>
-  <div class="hero">
-    <h1 id="heroTitle">كل الخدمات في مكان واحد</h1>
-    <p id="heroText">اكتشف المحترفين والشركات واحجز الخدمات بسهولة أينما كنت.</p>
-    <button id="discoverButton" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">اكتشف الخدمات</button>
-  </div>
+<div class="hero">
+<h1 id="heroTitle">كل الخدمات في مكان واحد</h1>
+<p id="heroText">اكتشف المحترفين والشركات واحجز الخدمات بسهولة أينما كنت.</p>
+<button id="discoverButton" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">اكتشف الخدمات</button>
+</div>
 
-  <section id="services">
-    <h2 id="servicesTitle">اكتشف خدماتنا</h2>
-    <p class="section-lead" id="servicesLead">مجموعة متنوعة من الخدمات للأفراد والشركات والمهنيين.</p>
-    <div class="grid" id="cards"></div>
-  </section>
+<section id="services">
+<h2 id="servicesTitle">اكتشف خدماتنا</h2>
+<p class="section-lead" id="servicesLead">مجموعة متنوعة من الخدمات للأفراد والشركات والمهنيين.</p>
+<div class="grid" id="cards"></div>
+</section>
 
-  <section id="authSection">
-    <h2 id="authHeading">حسابك في ALLNEX</h2>
-    <div class="auth">
-      <input id="fullName" type="text" autocomplete="name" placeholder="الاسم الكامل">
-      <input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني">
-      <input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور (6 أحرف على الأقل)">
-      <select id="accountType">
-        <option value="individual">فرد</option>
-        <option value="business">شركة</option>
-        <option value="professional">مهني</option>
-      </select>
-      <button id="signupButton" onclick="signUp()">إنشاء حساب</button>
-      <button id="signinButton" class="secondary" onclick="signIn()">تسجيل الدخول</button>
-      <button id="logoutButton" class="secondary" onclick="signOut()" style="display:none">تسجيل الخروج</button>
-      <p id="message" class="message" role="status"></p>
-    </div>
-  </section>
+<section id="authSection">
+<h2 id="authHeading">حسابك في ALLNEX</h2>
+<div class="auth">
+<input id="fullName" type="text" autocomplete="name" placeholder="الاسم الكامل">
+<input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور (6 أحرف على الأقل)">
+<input id="newPassword" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة" style="display:none">
+<select id="accountType">
+<option value="individual">فرد</option>
+<option value="business">شركة</option>
+<option value="professional">مهني</option>
+</select>
+<button id="signupButton" onclick="signUp()">إنشاء حساب</button>
+<button id="signinButton" class="secondary" onclick="signIn()">تسجيل الدخول</button>
+<button id="forgotButton" class="secondary" onclick="resetPassword()">نسيت كلمة المرور؟</button>
+<button id="updatePasswordButton" onclick="updatePassword()" style="display:none">حفظ كلمة المرور الجديدة</button>
+<button id="logoutButton" class="secondary" onclick="signOut()" style="display:none">تسجيل الخروج</button>
+<p id="message" class="message" role="status"></p>
+</div>
+</section>
 
-  <section id="about">
-    <h2 id="aboutTitle">ALLNEX — منصة عالمية</h2>
-    <p class="section-lead" id="aboutText">نجمع الأفراد والمحترفين والشركات في عالم رقمي واحد.</p>
-  </section>
-  <section id="contact">
-    <h2 id="contactTitle">انضم إلى ALLNEX</h2>
-    <p class="section-lead" id="contactText">هل تقدم خدمات؟ اكتشف فرصاً جديدة مع منصتنا.</p>
-  </section>
+<section id="about">
+<h2 id="aboutTitle">ALLNEX — منصة عالمية</h2>
+<p class="section-lead" id="aboutText">نجمع الأفراد والمحترفين والشركات في عالم رقمي واحد.</p>
+</section>
+<section id="contact">
+<h2 id="contactTitle">انضم إلى ALLNEX</h2>
+<p class="section-lead" id="contactText">هل تقدم خدمات؟ اكتشف فرصاً جديدة مع منصتنا.</p>
+</section>
 </main>
+
 <footer>© 2026 ALLNEX — Informer • Partager • S’informer</footer>
 
 <script>
@@ -88,48 +115,256 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__rZ8GE7yzXJtE7iQwoWhCg_CtZlZCn-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const translations = {
-ar:{heroTitle:"كل الخدمات في مكان واحد",heroText:"اكتشف المحترفين والشركات واحجز الخدمات بسهولة أينما كنت.",servicesTitle:"اكتشف خدماتنا",servicesLead:"مجموعة متنوعة من الخدمات للأفراد والشركات والمهنيين.",aboutTitle:"ALLNEX — منصة عالمية",aboutText:"نجمع الأفراد والمحترفين والشركات في عالم رقمي واحد.",contactTitle:"انضم إلى ALLNEX",contactText:"هل تقدم خدمات؟ اكتشف فرصاً جديدة مع منصتنا.",services:"الخدمات",about:"من نحن",contact:"اتصل بنا",login:"تسجيل الدخول / إنشاء حساب",discover:"اكتشف الخدمات",name:"الاسم الكامل",email:"البريد الإلكتروني",password:"كلمة المرور (6 أحرف على الأقل)",individual:"فرد",business:"شركة",professional:"مهني",signup:"إنشاء حساب",signin:"تسجيل الدخول",logout:"تسجيل الخروج",created:"تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده إذا طُلب منك ذلك.",logged:"تم تسجيل الدخول بنجاح.",signedout:"تم تسجيل الخروج.",categories:["خدمات المنزل","الجمال والعناية","السيارات","الخدمات الرقمية","التعليم","السفر والسياحة","التجارة والتسوق","خدمات الشركات","خدمات الحيوانات","الخدمات الإبداعية"],error:"خطأ: "},
-fr:{heroTitle:"Tous les services au même endroit",heroText:"Découvrez des professionnels et des entreprises et réservez facilement.",servicesTitle:"Découvrez nos services",servicesLead:"Des services variés pour les particuliers, les entreprises et les professionnels.",aboutTitle:"ALLNEX — Plateforme mondiale",aboutText:"Nous réunissons particuliers, professionnels et entreprises dans un seul espace numérique.",contactTitle:"Rejoignez ALLNEX",contactText:"Vous proposez des services ? Découvrez de nouvelles opportunités.",services:"Services",about:"À propos",contact:"Contact",login:"Connexion / Créer un compte",discover:"Découvrir les services",name:"Nom complet",email:"Adresse e-mail",password:"Mot de passe (6 caractères minimum)",individual:"Particulier",business:"Entreprise",professional:"Professionnel",signup:"Créer un compte",signin:"Connexion",logout:"Déconnexion",created:"Compte créé. Vérifiez votre e-mail pour le confirmer si demandé.",logged:"Connexion réussie.",signedout:"Vous êtes déconnecté.",categories:["Services à domicile","Beauté et bien-être","Automobile","Services numériques","Éducation","Voyage et tourisme","Commerce et shopping","Services aux entreprises","Animaux","Services créatifs"],error:"Erreur : "},
-es:{heroTitle:"Todos los servicios en un solo lugar",heroText:"Descubre profesionales y empresas y reserva servicios fácilmente.",servicesTitle:"Descubre nuestros servicios",servicesLead:"Servicios variados para particulares, empresas y profesionales.",aboutTitle:"ALLNEX — Plataforma global",aboutText:"Conectamos a particulares, profesionales y empresas en un solo espacio digital.",contactTitle:"Únete a ALLNEX",contactText:"¿Ofreces servicios? Descubre nuevas oportunidades.",services:"Servicios",about:"Sobre nosotros",contact:"Contacto",login:"Iniciar sesión / Crear cuenta",discover:"Descubrir servicios",name:"Nombre completo",email:"Correo electrónico",password:"Contraseña (mínimo 6 caracteres)",individual:"Particular",business:"Empresa",professional:"Profesional",signup:"Crear cuenta",signin:"Iniciar sesión",logout:"Cerrar sesión",created:"Cuenta creada. Comprueba tu correo para confirmarla si se solicita.",logged:"Sesión iniciada correctamente.",signedout:"Has cerrado sesión.",categories:["Servicios para el hogar","Belleza y bienestar","Automoción","Servicios digitales","Educación","Viajes y turismo","Comercio y compras","Servicios empresariales","Mascotas","Servicios creativos"],error:"Error: "},
-en:{heroTitle:"All services in one place",heroText:"Discover professionals and businesses and book services with ease.",servicesTitle:"Explore our services",servicesLead:"A wide range of services for individuals, businesses and professionals.",aboutTitle:"ALLNEX — Global platform",aboutText:"Bringing individuals, professionals and businesses together in one digital place.",contactTitle:"Join ALLNEX",contactText:"Do you offer services? Discover new opportunities with our platform.",services:"Services",about:"About us",contact:"Contact",login:"Sign in / Create account",discover:"Explore services",name:"Full name",email:"Email address",password:"Password (at least 6 characters)",individual:"Individual",business:"Business",professional:"Professional",signup:"Create account",signin:"Sign in",logout:"Sign out",created:"Account created. Check your email to confirm it if requested.",logged:"Successfully signed in.",signedout:"You have signed out.",categories:["Home services","Beauty and wellness","Automotive","Digital services","Education","Travel and tourism","Shopping and commerce","Business services","Pet services","Creative services"],error:"Error: "}
+ar:{
+heroTitle:"كل الخدمات في مكان واحد",heroText:"اكتشف المحترفين والشركات واحجز الخدمات بسهولة أينما كنت.",
+servicesTitle:"اكتشف خدماتنا",servicesLead:"مجموعة متنوعة من الخدمات للأفراد والشركات والمهنيين.",
+aboutTitle:"ALLNEX — منصة عالمية",aboutText:"نجمع الأفراد والمحترفين والشركات في عالم رقمي واحد.",
+contactTitle:"انضم إلى ALLNEX",contactText:"هل تقدم خدمات؟ اكتشف فرصاً جديدة مع منصتنا.",
+services:"الخدمات",about:"من نحن",contact:"اتصل بنا",
+login:"تسجيل الدخول / إنشاء حساب",discover:"اكتشف الخدمات",
+name:"الاسم الكامل",email:"البريد الإلكتروني",password:"كلمة المرور (6 أحرف على الأقل)",
+newPassword:"كلمة المرور الجديدة",individual:"فرد",business:"شركة",professional:"مهني",
+signup:"إنشاء حساب",signin:"تسجيل الدخول",logout:"تسجيل الخروج",
+forgot:"نسيت كلمة المرور؟",savePassword:"حفظ كلمة المرور الجديدة",
+created:"تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده إذا طُلب منك ذلك.",
+logged:"تم تسجيل الدخول بنجاح.",signedout:"تم تسجيل الخروج.",
+resetSent:"تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني.",
+passwordUpdated:"تم تغيير كلمة المرور بنجاح.",
+categories:["خدمات المنزل","الجمال والعناية","السيارات","الخدمات الرقمية","التعليم","السفر والسياحة","التجارة والتسوق","خدمات الشركات","خدمات الحيوانات","الخدمات الإبداعية"],
+error:"خطأ: "
+},
+fr:{
+heroTitle:"Tous les services au même endroit",heroText:"Découvrez des professionnels et des entreprises et réservez facilement.",
+servicesTitle:"Découvrez nos services",servicesLead:"Des services variés pour les particuliers, les entreprises et les professionnels.",
+aboutTitle:"ALLNEX — Plateforme mondiale",aboutText:"Nous réunissons particuliers, professionnels et entreprises dans un seul espace numérique.",
+contactTitle:"Rejoignez ALLNEX",contactText:"Vous proposez des services ? Découvrez de nouvelles opportunités.",
+services:"Services",about:"À propos",contact:"Contact",
+login:"Connexion / Créer un compte",discover:"Découvrir les services",
+name:"Nom complet",email:"Adresse e-mail",password:"Mot de passe (6 caractères minimum)",
+newPassword:"Nouveau mot de passe",individual:"Particulier",business:"Entreprise",professional:"Professionnel",
+signup:"Créer un compte",signin:"Connexion",logout:"Déconnexion",
+forgot:"Mot de passe oublié ?",savePassword:"Enregistrer le nouveau mot de passe",
+created:"Compte créé. Vérifiez votre e-mail pour le confirmer si demandé.",
+logged:"Connexion réussie.",signedout:"Vous êtes déconnecté.",
+resetSent:"Lien de réinitialisation envoyé à votre adresse e-mail.",
+passwordUpdated:"Mot de passe modifié avec succès.",
+categories:["Services à domicile","Beauté et bien-être","Automobile","Services numériques","Éducation","Voyage et tourisme","Commerce et shopping","Services aux entreprises","Animaux","Services créatifs"],
+error:"Erreur : "
+},
+es:{
+heroTitle:"Todos los servicios en un solo lugar",heroText:"Descubre profesionales y empresas y reserva servicios fácilmente.",
+servicesTitle:"Descubre nuestros servicios",servicesLead:"Servicios variados para particulares, empresas y profesionales.",
+aboutTitle:"ALLNEX — Plataforma global",aboutText:"Conectamos a particulares, profesionales y empresas en un solo espacio digital.",
+contactTitle:"Únete a ALLNEX",contactText:"¿Ofreces servicios? Descubre nuevas oportunidades.",
+services:"Servicios",about:"Sobre nosotros",contact:"Contacto",
+login:"Iniciar sesión / Crear cuenta",discover:"Descubrir servicios",
+name:"Nombre completo",email:"Correo electrónico",password:"Contraseña (mínimo 6 caracteres)",
+newPassword:"Nueva contraseña",individual:"Particular",business:"Empresa",professional:"Profesional",
+signup:"Crear cuenta",signin:"Iniciar sesión",logout:"Cerrar sesión",
+forgot:"¿Olvidaste tu contraseña?",savePassword:"Guardar nueva contraseña",
+created:"Cuenta creada. Comprueba tu correo para confirmarla si se solicita.",
+logged:"Sesión iniciada correctamente.",signedout:"Has cerrado sesión.",
+resetSent:"Se ha enviado el enlace de recuperación a tu correo.",
+passwordUpdated:"Contraseña actualizada correctamente.",
+categories:["Servicios para el hogar","Belleza y bienestar","Automoción","Servicios digitales","Educación","Viajes y turismo","Comercio y compras","Servicios empresariales","Mascotas","Servicios creativos"],
+error:"Error: "
+},
+en:{
+heroTitle:"All services in one place",heroText:"Discover professionals and businesses and book services with ease.",
+servicesTitle:"Explore our services",servicesLead:"A wide range of services for individuals, businesses and professionals.",
+aboutTitle:"ALLNEX — Global platform",aboutText:"Bringing individuals, professionals and businesses together in one digital place.",
+contactTitle:"Join ALLNEX",contactText:"Do you offer services? Discover new opportunities with our platform.",
+services:"Services",about:"About us",contact:"Contact",
+login:"Sign in / Create account",discover:"Explore services",
+name:"Full name",email:"Email address",password:"Password (at least 6 characters)",
+newPassword:"New password",individual:"Individual",business:"Business",professional:"Professional",
+signup:"Create account",signin:"Sign in",logout:"Sign out",
+forgot:"Forgot password?",savePassword:"Save new password",
+created:"Account created. Check your email to confirm it if requested.",
+logged:"Successfully signed in.",signedout:"You have signed out.",
+resetSent:"Password reset link sent to your email.",
+passwordUpdated:"Password updated successfully.",
+categories:["Home services","Beauty and wellness","Automotive","Digital services","Education","Travel and tourism","Shopping and commerce","Business services","Pet services","Creative services"],
+error:"Error: "
+}
 };
+
 const icons=["🏠","💇","🚗","💻","📚","✈️","🛍️","🏢","🐾","🎨"];
-function currentText(){return translations[document.getElementById("language").value]||translations.ar;}
+
+function currentText(){
+return translations[document.getElementById("language").value]||translations.ar;
+}
+
 function changeLanguage(){
- const lang=document.getElementById("language").value,t=translations[lang];
- document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- const pairs={heroTitle:"heroTitle",heroText:"heroText",servicesTitle:"servicesTitle",servicesLead:"servicesLead",aboutTitle:"aboutTitle",aboutText:"aboutText",contactTitle:"contactTitle",contactText:"contactText",navServices:"services",navAbout:"about",navContact:"contact",loginButton:"login",discoverButton:"discover",fullName:"name",email:"email",password:"password",signupButton:"signup",signinButton:"signin",logoutButton:"logout"};
- for(const [id,key] of Object.entries(pairs)){const el=document.getElementById(id);if(!el)continue;if(["fullName","email","password"].includes(id))el.placeholder=t[key];else el.textContent=t[key];}
- const opts=document.getElementById("accountType").options;
- opts[0].text=t.individual;opts[1].text=t.business;opts[2].text=t.professional;
- document.getElementById("cards").innerHTML=t.categories.map((name,i)=>`<article class="card"><div class="icon">${icons[i]}</div><h3>${name}</h3></article>`).join("");
+const lang=document.getElementById("language").value;
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+const pairs={
+heroTitle:"heroTitle",heroText:"heroText",
+servicesTitle:"servicesTitle",servicesLead:"servicesLead",
+aboutTitle:"aboutTitle",aboutText:"aboutText",
+contactTitle:"contactTitle",contactText:"contactText",
+navServices:"services",navAbout:"about",navContact:"contact",
+loginButton:"login",discoverButton:"discover",
+fullName:"name",email:"email",password:"password",
+newPassword:"newPassword",
+signupButton:"signup",signinButton:"signin",
+logoutButton:"logout",forgotButton:"forgot",
+updatePasswordButton:"savePassword"
+};
+
+for(const [id,key] of Object.entries(pairs)){
+const el=document.getElementById(id);
+if(!el)continue;
+if(["fullName","email","password","newPassword"].includes(id)){
+el.placeholder=t[key];
+}else{
+el.textContent=t[key];
 }
-function showAuth(){document.getElementById("authSection").style.display="block";document.getElementById("authSection").scrollIntoView({behavior:"smooth"});}
-function showMessage(text,isError=false){const el=document.getElementById("message");el.textContent=text;el.style.color=isError?"#c62828":"#16804a";}
+}
+
+const opts=document.getElementById("accountType").options;
+opts[0].text=t.individual;
+opts[1].text=t.business;
+opts[2].text=t.professional;
+
+document.getElementById("cards").innerHTML=t.categories.map((name,i)=>
+`<article class="card"><div class="icon">${icons[i]}</div><h3>${name}</h3></article>`
+).join("");
+}
+
+function showAuth(){
+document.getElementById("authSection").style.display="block";
+document.getElementById("authSection").scrollIntoView({behavior:"smooth"});
+}
+
+function showMessage(text,isError=false){
+const el=document.getElementById("message");
+el.textContent=text;
+el.style.color=isError?"#c62828":"#16804a";
+}
+
+function showRecoveryMode(){
+showAuth();
+document.getElementById("newPassword").style.display="block";
+document.getElementById("updatePasswordButton").style.display="block";
+document.getElementById("password").style.display="none";
+document.getElementById("fullName").style.display="none";
+document.getElementById("accountType").style.display="none";
+document.getElementById("signupButton").style.display="none";
+document.getElementById("signinButton").style.display="none";
+document.getElementById("forgotButton").style.display="none";
+document.getElementById("logoutButton").style.display="none";
+document.getElementById("authHeading").textContent=currentText().newPassword;
+}
+
+function normalAuthMode(){
+document.getElementById("newPassword").style.display="none";
+document.getElementById("updatePasswordButton").style.display="none";
+document.getElementById("password").style.display="block";
+document.getElementById("fullName").style.display="block";
+document.getElementById("accountType").style.display="block";
+document.getElementById("signupButton").style.display="block";
+document.getElementById("signinButton").style.display="block";
+document.getElementById("forgotButton").style.display="block";
+document.getElementById("authHeading").textContent="حسابك في ALLNEX";
+}
+
 async function signUp(){
- const name=document.getElementById("fullName").value.trim(),email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,accountType=document.getElementById("accountType").value,lang=document.getElementById("language").value,t=currentText();
- if(!name||!email||password.length<6){showMessage(lang==="ar"?"عمر جميع الخانات، وكلمة المرور خاصها تكون 6 أحرف على الأقل.":"Please complete all fields. Password must be at least 6 characters.",true);return;}
- const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,account_type:accountType,language:lang}}});
- if(error){showMessage(t.error+error.message,true);return;}
- if(data.session){showMessage(t.created);updateSession();}
- else{showMessage(t.created);}
+const name=document.getElementById("fullName").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const accountType=document.getElementById("accountType").value;
+const lang=document.getElementById("language").value;
+const t=currentText();
+
+if(!name||!email||password.length<6){
+showMessage(lang==="ar"?"عمر جميع الخانات، وكلمة المرور خاصها تكون 6 أحرف على الأقل.":"Please complete all fields. Password must be at least 6 characters.",true);
+return;
 }
+
+const {data,error}=await db.auth.signUp({
+email,password,
+options:{data:{full_name:name,account_type:accountType,language:lang}}
+});
+
+if(error){showMessage(t.error+error.message,true);return;}
+showMessage(t.created);
+if(data.session)updateSession();
+}
+
 async function signIn(){
- const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,t=currentText();
- if(!email||!password){showMessage(t.error+(document.getElementById("language").value==="ar"?"دخل البريد الإلكتروني وكلمة المرور.":"Enter your email and password."),true);return;}
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error){showMessage(t.error+error.message,true);return;}
- showMessage(t.logged);updateSession();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const t=currentText();
+
+if(!email||!password){
+showMessage(t.error+(document.getElementById("language").value==="ar"?"دخل البريد الإلكتروني وكلمة المرور.":"Enter your email and password."),true);
+return;
 }
-async function signOut(){const {error}=await db.auth.signOut();if(error){showMessage(currentText().error+error.message,true);return;}showMessage(currentText().signedout);updateSession();}
+
+const {error}=await db.auth.signInWithPassword({email,password});
+if(error){showMessage(t.error+error.message,true);return;}
+showMessage(t.logged);
+updateSession();
+}
+
+async function resetPassword(){
+const email=document.getElementById("email").value.trim();
+const lang=document.getElementById("language").value;
+if(!email){
+showMessage(lang==="ar"?"دخل البريد الإلكتروني أولاً.":"Enter your email first.",true);
+return;
+}
+
+const {error}=await db.auth.resetPasswordForEmail(email,{
+redirectTo:"https://allnex-eu.github.io/ALLNEX/"
+});
+
+if(error){showMessage(currentText().error+error.message,true);return;}
+showMessage(currentText().resetSent);
+}
+
+async function updatePassword(){
+const password=document.getElementById("newPassword").value;
+if(password.length<6){
+showMessage(document.getElementById("language").value==="ar"?"كلمة المرور خاصها تكون 6 أحرف على الأقل.":"Password must be at least 6 characters.",true);
+return;
+}
+
+const {error}=await db.auth.updateUser({password});
+if(error){showMessage(currentText().error+error.message,true);return;}
+
+showMessage(currentText().passwordUpdated);
+document.getElementById("newPassword").value="";
+normalAuthMode();
+}
+
+async function signOut(){
+const {error}=await db.auth.signOut();
+if(error){showMessage(currentText().error+error.message,true);return;}
+showMessage(currentText().signedout);
+updateSession();
+}
+
 async function updateSession(){
- const {data}=await db.auth.getSession(),logged=!!data.session;
- document.getElementById("loginButton").style.display=logged?"none":"inline-block";
- document.getElementById("logoutButton").style.display=logged?"block":"none";
+const {data}=await db.auth.getSession();
+const logged=!!data.session;
+document.getElementById("loginButton").style.display=logged?"none":"inline-block";
+document.getElementById("logoutButton").style.display=logged?"block":"none";
 }
-db.auth.onAuthStateChange(()=>{updateSession();});
-changeLanguage();updateSession();
+
+db.auth.onAuthStateChange((event,session)=>{
+if(event==="PASSWORD_RECOVERY"){
+showRecoveryMode();
+}
+updateSession();
+});
+
+changeLanguage();
+updateSession();
 </script>
 </body>
 </html>
-
