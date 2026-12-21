@@ -395,10 +395,39 @@ updateSession();
 }
 
 async function updateSession(){
-const {data}=await db.auth.getSession();
-const logged=!!data.session;
-document.getElementById("loginButton").style.display=logged?"none":"inline-block";
-document.getElementById("logoutButton").style.display=logged?"block":"none";
+  const {data} = await db.auth.getSession();
+  const session = data.session;
+  const logged = !!session;
+
+  document.getElementById("loginButton").style.display =
+    logged ? "none" : "inline-block";
+
+  document.getElementById("logoutButton").style.display =
+    logged ? "block" : "none";
+
+  const section = document.getElementById("businessSection");
+  section.style.display = "none";
+
+  if (!session) return;
+
+  const {data: profile, error} = await db
+    .from("profiles")
+    .select("account_type")
+    .eq("id", session.user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  if (
+    profile &&
+    ["business", "professional"].includes(profile.account_type)
+  ) {
+    section.style.display = "block";
+    loadMyBusinesses(session.user.id);
+  }
 }
 
 db.auth.onAuthStateChange((event,session)=>{
